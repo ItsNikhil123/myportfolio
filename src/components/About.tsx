@@ -17,19 +17,21 @@ const About = () => {
             <div className="p-6 bg-background rounded-lg shadow-sm">
               <h3 className="text-xl font-semibold mb-4">Professional Profile</h3>
               <p className="text-foreground/80 mb-6">
-                Highly motivated Software Developer with a strong foundation in Java, Oracle DB and other RDBMS software. 
-                Proven ability to collaborate with cross-functional teams to deliver user-friendly applications, and delivering 
-                the projects with sheer performance and sustainability.
+                I am an <strong>AI/ML Engineer</strong> specializing in building and scaling Generative AI solutions using LLMs,LangChain, and RAG.
+                With a strong foundation in MLOps and Backend Engineering (FastAPI, Docker, AWS),
+                I bridge the gap between complex machine learning models and production-ready applications. 
+                Beyond engineering, my 2-year background as an <strong>Assistant Professor</strong> highlights my leadership skills in mentoring developers, guiding hackathons, and managing software projects.I am driven by continuous learning and collaborative problem-solving to build innovative, scalable technology.
               </p>
               
               <h3 className="text-xl font-semibold mb-4">What I Offer</h3>
               <ul className="space-y-3">
                 {[
-                  "Full-stack development with Java and modern frontend frameworks",
-                  "Database design and optimization",
-                  "Responsive web application development",
-                  "Cross-functional team collaboration",
-                  "User-focused application design",
+                  "Generative AI & LLM Solutions: Building intelligent applications",
+                   "custom chatbots, and specialized search tools using advanced RAG architectures, LangChain, and Large Language Models.",
+                   "End-to-End MLOps & Deployment: Setting up robust pipelines to transition machine learning models from research to production, utilizing Docker, AWS, and automated CI/CD workflows.Scalable", 
+                   "Backend Engineering: Developing fast, secure, and reliable APIs and application backends using FastAPI to power data-driven applications.",
+                   "Predictive Modeling & Analytics: Designing and training traditional machine learning models to solve complex forecasting, classification, and data analysis problems.",
+                   "Technical Mentorship & Training: Providing expert guidance, code reviews, and structured workshops for developers, engineering teams, or academic cohorts."
                 ].map((item, index) => (
                   <li key={index} className="flex items-start gap-2">
                     <CheckCircle className="h-5 w-5 text-primary shrink-0 mt-0.5" />
