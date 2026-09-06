@@ -13,20 +13,20 @@ const projects: Project[] = [
   {
     title: "ChatXbot",
     description: "A Multiturn Contextual chatbot, Built using React and Express along with Google Gemini 1.5 Pro API.",
-    technologies: ["Python", "Tkinter", "UI Design"],
+    technologies: ["Python", "Tkinter", "Express.js"],
     image: "/robot-framework.svg",
   },
   {
     title: "E-Book Library",
     description: "A Ebook library application built around JAVA and RESTful APIs, capable of doing CRUD operations, with modern UI elements and Responsive design",
-    technologies: ["Java", "REST API", "UI Design"],
+    technologies: ["JavaScript", "Express.js", "React"],
     image: "/images.jpg",
   },
   {
-    title: "Quizzical",
-    description: "A quiz application built on top of React.js, and axios for pulling data from APIs, with modern day UI elements and with Responsive design",
-    technologies: ["React.js", "Axios", "UI Design"],
-    image: "/quizzical.png",
+    title: "LiverAppolo",
+    description: "A machine learning-powered web application for predicting liver disease using patient medical data. Built with FastAPI, scikit-learn, and deployed on Render.",
+    technologies: ["Python", "Sckit-learn", "FastAPI"],
+    image: "/42361.jpg",
   },
 ];
 

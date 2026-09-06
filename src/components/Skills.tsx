@@ -26,7 +26,10 @@ const skillCategories = [
           { name: "React", image: "/icons8-react-native.svg" },
           { name: "Next.js", image: "/nextjs-icon-svgrepo-com.svg" },
           { name: "Express.js", image: "/icons8-express-js.svg" },
-          { name: "Tailwind CSS", image: "/icons8-tailwindcss.svg" }
+          { name: "NumPy", image: "/icons8-numpy.svg" },
+          { name: "Pandas", image: "https://img.icons8.com/?size=100&id=xSkewUSqtErH&format=png&color=000000" },
+          { name: "Scikit-learn", image: "/scikitlearn.svg" },
+          { name: "TensorFlow", image: "https://img.icons8.com/?size=100&id=n3QRpDA7KZ7P&format=png&color=000000" },
       ]
   },
   {
@@ -34,7 +37,9 @@ const skillCategories = [
       skills: [
           { name: "MySQL", image: "/icons8-mysql-logo.svg" },
           { name: "MongoDB", image: "/mongodb-svgrepo-com.svg" },
-          { name: "PostgreSQL", image: "/icons8-postgresql.svg" }
+          { name: "PostgreSQL", image: "/icons8-postgresql.svg" },
+          { name: "ChromaDB", image: "https://www.trychroma.com/_next/static/immutable/media/chroma-wordmark.3omc55d6a9e1l.svg" },
+          { name: "Pinecone", image: "/pinecone-icon-seeklogo.svg"},
       ]
   },
   {
@@ -44,7 +49,17 @@ const skillCategories = [
         { name: "GitHub", image: "/icons8-github.svg" },
         { name:"Jira", image: "/icons8-jira.svg" }
     ]
-}
+  },
+  {
+    title: "AI",
+    skills: [
+        { name: "LangChain", image: "public/langchain.svg" },
+        { name: "MCP", image: "/mcp.svg" },
+        { name:"Claude Code", image: "/claudecode-color.svg" },
+        { name:"vLLM", image: "/vllm-color.svg" },
+        { name:"ollama", image: "/ollama.svg" }
+    ]
+  }
 ];
 
 const SkillBar = ({ skill, inView }: { skill: { name: string, image: string}; inView: boolean }) => {
@@ -109,6 +124,11 @@ const Skills = () => {
                 title: "Building APIs With modern JAVA",
                 issuer: "Coursera",
                 details: "Spring , Microservices , RESTful APIs",
+              },
+              {
+                title: "Certified Data Scintist",
+                issuer: "Datamites",
+                details: "DataScience, Machine Learning , Deep learning"
               },
             ].map((cert, index) => (
               <motion.div

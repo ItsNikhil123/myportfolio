@@ -31,7 +31,7 @@ const Hero = () => {
                     Devatha Nikhil
                   </h1>
                   <h2 className="text-xl md:text-2xl text-foreground/80 font-light">
-                    Software Developer
+                    Data Science mentor | AI/ML Engineer
                   </h2>
                 </motion.div>
 
@@ -41,8 +41,12 @@ const Hero = () => {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.2 }}
                 >
-                  Highly motivated Software Developer with a strong foundation in Java, Oracle DB and other RDBMS software.
-                  Proven ability to collaborate with cross-functional teams to deliver user-friendly applications.
+                 AI/ML Engineer with hands-on experience building Generative AI solutions using LLMs, LangChain, and RAG. 
+Strong background in machine learning, MLOps, and backend engineering—delivering scalable AI applications with 
+FastAPI, Docker, AWS, and CI/CD. Experienced in production-ready predictive modeling, cloud infrastructure, and 
+modern software practices. Also served as an Assistant Professor for around two years, mentoring  
+undergraduates postgraduates in programming and Software development, guiding projects, contests, and 
+hackathons. Committed to continuous learning, innovation, and collaborative problem-solving.
                 </motion.p>
 
                 <motion.div
