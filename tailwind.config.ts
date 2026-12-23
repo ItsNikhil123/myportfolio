@@ -56,6 +56,12 @@ export default {
 					DEFAULT: 'hsl(var(--card))',
 					foreground: 'hsl(var(--card-foreground))'
 				},
+				neon: {
+					red: 'hsl(var(--neon-red))',
+					crimson: 'hsl(var(--neon-crimson))',
+					scarlet: 'hsl(var(--neon-scarlet))',
+					rose: 'hsl(var(--neon-rose))',
+				},
 				sidebar: {
 					DEFAULT: 'hsl(var(--sidebar-background))',
 					foreground: 'hsl(var(--sidebar-foreground))',
@@ -74,13 +80,16 @@ export default {
 			},
 			fontFamily: {
 				sans: ['Inter', 'sans-serif'],
-				display: ['Helvetica', 'Arial', 'sans-serif'],
+				display: ['Space Grotesk', 'Inter', 'sans-serif'],
 				mono: ['JetBrains Mono', 'monospace'],
 			},
 			boxShadow: {
-				'glow-sm': '0 0 10px rgba(255, 255, 255, 0.15)',
-				'glow': '0 0 15px rgba(255, 255, 255, 0.2)',
-				'glow-lg': '0 0 25px rgba(255, 255, 255, 0.25)',
+				'glow-sm': '0 0 14px hsla(var(--neon-red), 0.24)',
+				'glow': '0 0 24px hsla(var(--neon-red), 0.28), 0 0 46px hsla(var(--neon-crimson), 0.16)',
+				'glow-lg': '0 0 34px hsla(var(--neon-red), 0.34), 0 0 68px hsla(var(--neon-scarlet), 0.2)',
+				'neon-red': '0 0 22px hsla(var(--neon-red), 0.4)',
+				'neon-crimson': '0 0 22px hsla(var(--neon-crimson), 0.4)',
+				'neon-scarlet': '0 0 22px hsla(var(--neon-scarlet), 0.4)',
 			},
 			keyframes: {
 				'accordion-down': {
@@ -117,7 +126,19 @@ export default {
 				},
 				'float': {
 					'0%, 100%': { transform: 'translateY(0)' },
-					'50%': { transform: 'translateY(-5px)' }
+					'50%': { transform: 'translateY(-6px)' }
+				},
+				'spin-slow': {
+					'0%': { transform: 'rotate(0deg)' },
+					'100%': { transform: 'rotate(360deg)' }
+				},
+				'pulse-glow': {
+					'0%, 100%': { opacity: '0.55', transform: 'scale(1)' },
+					'50%': { opacity: '0.95', transform: 'scale(1.06)' }
+				},
+				'shimmer-line': {
+					'0%': { backgroundPosition: '0% 50%' },
+					'100%': { backgroundPosition: '200% 50%' }
 				}
 			},
 			animation: {
@@ -130,6 +151,9 @@ export default {
 				'slide-in-right': 'slide-in-right 0.3s ease-out',
 				'slide-out-right': 'slide-out-right 0.3s ease-out',
 				'float': 'float 3s ease-in-out infinite',
+				'spin-slow': 'spin-slow 18s linear infinite',
+				'pulse-glow': 'pulse-glow 3.5s ease-in-out infinite',
+				'shimmer-line': 'shimmer-line 6s linear infinite',
 				'enter': 'fade-in 0.3s ease-out, scale-in 0.2s ease-out',
 				'exit': 'fade-out 0.3s ease-out, scale-out 0.2s ease-out'
 			}
