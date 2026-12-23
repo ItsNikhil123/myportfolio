@@ -1,130 +1,138 @@
-
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { Calendar, GraduationCap, School } from "lucide-react";
 
-interface Education {
+interface EducationItem {
   degree: string;
   institution: string;
   year: string;
   gpa?: string;
-  details?: string;
   icon: JSX.Element;
+  accentDot: string;
 }
 
-const educationData: Education[] = [
+const educationData: EducationItem[] = [
   {
     degree: "Master's of Computer Applications",
-    institution: "Sreenivasa Institute of technology and management studies",
+    institution: "Sreenivasa Institute of Technology and Management Studies",
     year: "2023",
     gpa: "7.9 GPA",
-    icon: <GraduationCap className="h-10 w-10 text-primary" />,
+    icon: <GraduationCap className="h-6 w-6 text-neon-red" />,
+    accentDot: "border-neon-red shadow-[0_0_16px_hsla(var(--neon-red),0.6)]",
   },
   {
     degree: "Bachelor's of Computer Applications",
-    institution: "Vijayam science and arts degree college",
+    institution: "Vijayam Science and Arts Degree College",
     year: "2021",
     gpa: "7.9 GPA",
-    icon: <GraduationCap className="h-10 w-10 text-primary" />,
+    icon: <GraduationCap className="h-6 w-6 text-neon-scarlet" />,
+    accentDot: "border-neon-scarlet shadow-[0_0_16px_hsla(var(--neon-scarlet),0.58)]",
   },
   {
     degree: "Intermediate",
     institution: "Mangal Junior College",
     year: "2018",
     gpa: "86.8%",
-    icon: <School className="h-10 w-10 text-primary" />,
+    icon: <School className="h-6 w-6 text-neon-rose" />,
+    accentDot: "border-neon-rose shadow-[0_0_16px_hsla(var(--neon-rose),0.58)]",
   },
   {
     degree: "Secondary School Education (SSC)",
     institution: "Z.P.H.S Damalacheruvu",
     year: "2016",
     gpa: "8.0 GPA",
-    icon: <School className="h-10 w-10 text-primary" />,
+    icon: <School className="h-6 w-6 text-neon-crimson" />,
+    accentDot: "border-neon-crimson shadow-[0_0_16px_hsla(var(--neon-crimson),0.6)]",
   },
 ];
-
-const TimelineItem = ({ 
-  item, 
-  index, 
-  isInView 
-}: { 
-  item: Education; 
-  index: number;
-  isInView: boolean;
-}) => {
-  const isEven = index % 2 === 0;
-  
-  return (
-    <div className={`relative flex md:contents ${isEven ? '' : 'flex-row-reverse'}`}>
-      <motion.div
-        className={`col-start-1 col-end-2 mr-10 md:mx-auto relative`}
-        initial={{ opacity: 0, scale: 0.8 }}
-        animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
-        transition={{ duration: 0.3, delay: index * 0.1 }}
-      >
-        <div className="h-full w-6 flex items-center justify-center">
-          <div className="h-full w-0.5 bg-primary pointer-events-none"></div>
-        </div>
-        <div className="w-12 h-12 absolute top-1/2 -mt-6 rounded-full bg-secondary border-2 border-primary flex items-center justify-center">
-          <span className="text-primary font-mono font-bold text-sm">{item.year.slice(-2)}</span>
-        </div>
-      </motion.div>
-      
-      <motion.div
-        className={`bg-white dark:bg-secondary shadow-md rounded-xl p-5 sm:p-6 my-4 md:my-6 ml-4 sm:ml-5 md:ml-0 md:mr-0 md:w-5/12 flex flex-col sm:flex-row gap-3 sm:gap-4 border border-border hover:shadow-lg transition-shadow duration-300`}
-        initial={{ opacity: 0, x: isEven ? -50 : 50 }}
-        animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: isEven ? -50 : 50 }}
-        transition={{ duration: 0.5, delay: index * 0.1 }}
-      >
-        <div className="shrink-0 bg-primary/10 h-14 w-14 sm:h-16 sm:w-16 rounded-lg flex items-center justify-center mx-auto sm:mx-0">
-          {item.icon}
-        </div>
-        <div className="text-center sm:text-left">
-          <h3 className="font-display font-bold text-base sm:text-lg text-foreground line-clamp-2">{item.degree}</h3>
-          <p className="text-foreground/70 text-xs sm:text-sm line-clamp-2">{item.institution}</p>
-          <div className="mt-2 flex items-center justify-center sm:justify-start gap-2 flex-wrap">
-            <div className="flex items-center gap-1">
-              <Calendar className="h-3 w-3 text-foreground/60" />
-              <span className="text-xs text-foreground/60">{item.year}</span>
-            </div>
-            {item.gpa && (
-              <span className="bg-secondary text-secondary-foreground dark:bg-primary/10 dark:text-primary text-xs px-2 py-0.5 rounded-full">
-                {item.gpa}
-              </span>
-            )}
-          </div>
-        </div>
-      </motion.div>
-    </div>
-  );
-};
 
 const Education = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.1 });
 
   return (
-    <section id="education" className="section-padding bg-background" ref={ref}>
+    <section id="education" className="section-padding relative" ref={ref}>
       <div className="container mx-auto px-4">
-        <div className="text-center mb-10 sm:mb-16">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-gradient inline-block mb-3">
-            Education
+        <div className="text-center mb-14 md:mb-16">
+          <span className="section-eyebrow">04 // Journey</span>
+          <h2 className="text-3xl md:text-5xl font-display font-bold mb-3">
+            <span className="text-gradient">Education</span>
           </h2>
-          <div className="w-16 sm:w-20 h-1 bg-primary mx-auto"></div>
+          <div className="neon-underline" />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
-          <div className="hidden md:flex md:col-span-2 lg:col-span-3"></div>
-          <div className="md:col-span-8 lg:col-span-6">
-            <div className="flex flex-col md:grid grid-cols-9">
-              {educationData.map((item, index) => (
-                <div className="col-span-9" key={index}>
-                  <TimelineItem item={item} index={index} isInView={isInView} />
+        <div className="relative max-w-4xl mx-auto">
+          {/* Glowing vertical neon red spine */}
+          <div
+            aria-hidden="true"
+            className="absolute left-6 md:left-1/2 top-0 bottom-0 w-[2px] md:-translate-x-1/2 bg-gradient-to-b from-neon-scarlet via-neon-red to-neon-crimson opacity-65"
+          />
+
+          <div className="space-y-8 md:space-y-10">
+            {educationData.map((item, index) => {
+              const isLeft = index % 2 === 0;
+              return (
+                <div
+                  key={item.degree}
+                  className="relative grid grid-cols-1 md:grid-cols-2 items-center"
+                >
+                  {/* Timeline node — outer wrapper keeps centering independent of Framer Motion scale */}
+                  <div className="absolute left-6 md:left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10">
+                    <motion.div
+                      className={`w-12 h-12 rounded-full bg-background border-2 ${item.accentDot} flex items-center justify-center`}
+                      initial={{ opacity: 0, scale: 0.7 }}
+                      animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.7 }}
+                      transition={{ duration: 0.35, delay: index * 0.1 }}
+                    >
+                      <span className="font-mono font-bold text-xs text-foreground">
+                        &apos;{item.year.slice(-2)}
+                      </span>
+                    </motion.div>
+                  </div>
+
+                  {/* Card positioned left or right on desktop */}
+                  <motion.div
+                    className={`pl-16 md:pl-0 ${
+                      isLeft
+                        ? "md:col-start-1 md:pr-12"
+                        : "md:col-start-2 md:pl-12"
+                    }`}
+                    initial={{ opacity: 0, x: isLeft ? -24 : 24 }}
+                    animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: isLeft ? -24 : 24 }}
+                    transition={{ duration: 0.5, delay: index * 0.1 }}
+                  >
+                    <div className="neon-card p-5 sm:p-6 overflow-hidden">
+                      <div className="dot-matrix-corner absolute top-0 right-0 w-24 h-24 pointer-events-none opacity-45" />
+                      <div className="relative z-10 flex items-start gap-4">
+                        <div className="shrink-0 h-12 w-12 rounded-xl bg-secondary/70 dark:bg-white/[0.04] border border-border/80 flex items-center justify-center">
+                          {item.icon}
+                        </div>
+                        <div className="min-w-0">
+                          <h3 className="font-display font-bold text-base sm:text-lg text-foreground leading-snug">
+                            {item.degree}
+                          </h3>
+                          <p className="text-foreground/70 text-xs sm:text-sm mt-1">
+                            {item.institution}
+                          </p>
+                          <div className="mt-3 flex items-center gap-2.5 flex-wrap">
+                            <span className="inline-flex items-center gap-1.5 font-mono text-xs text-foreground/65">
+                              <Calendar className="h-3.5 w-3.5 text-neon-red" />
+                              {item.year}
+                            </span>
+                            {item.gpa && (
+                              <span className="font-mono text-xs px-2.5 py-0.5 rounded-full bg-neon-red/12 border border-neon-red/30 text-foreground dark:text-neon-rose">
+                                {item.gpa}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </motion.div>
                 </div>
-              ))}
-            </div>
+              );
+            })}
           </div>
-          <div className="hidden md:flex md:col-span-2 lg:col-span-3"></div>
         </div>
       </div>
     </section>

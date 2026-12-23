@@ -1,7 +1,7 @@
-
 import { useState, FormEvent } from "react";
 import { Mail, Phone, MapPin, Send, Loader2 } from "lucide-react";
 import { toast } from "sonner";
+import NeonDotMatrix from "./NeonDotMatrix";
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -21,7 +21,7 @@ const Contact = () => {
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
+
     // Simulate form submission
     setTimeout(() => {
       setIsSubmitting(false);
@@ -35,75 +35,96 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="section-padding bg-secondary/30 dark:bg-background/20">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-10 sm:mb-16">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-gradient inline-block mb-3">
-            Contact Me
+    <section id="contact" className="section-padding relative overflow-hidden">
+      {/* Subtle fading neon dot matrix band behind the contact section */}
+      <div className="absolute inset-0 z-0 opacity-60 pointer-events-none">
+        <NeonDotMatrix variant="band" interactive={true} fade="vertical" spacing={28} dotSize={1.5} />
+      </div>
+
+      <div className="container relative z-10 mx-auto px-4">
+        <div className="text-center mb-14 md:mb-16">
+          <span className="section-eyebrow">05 // Connect</span>
+          <h2 className="text-3xl md:text-5xl font-display font-bold mb-3">
+            <span className="text-gradient">Contact Me</span>
           </h2>
-          <div className="w-16 sm:w-20 h-1 bg-primary mx-auto"></div>
+          <div className="neon-underline" />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-y-8 md:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 max-w-5xl mx-auto">
           <div className="md:col-span-5">
-            <div className="bg-white dark:bg-secondary p-5 sm:p-6 rounded-xl shadow-md border border-border h-full hover:shadow-lg transition-shadow duration-300">
-              <h3 className="text-lg md:text-xl font-display font-semibold mb-4 md:mb-6 text-foreground">Get In Touch</h3>
-              <p className="text-foreground/70 text-sm md:text-base mb-6">
-                Feel free to reach out to me for any questions or opportunities. I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
-              </p>
-              
-              <div className="space-y-4 md:space-y-5">
-                <div className="flex items-start gap-3 md:gap-4">
-                  <div className="bg-primary/10 p-2.5 md:p-3 rounded-full">
-                    <Mail className="h-4 w-4 md:h-5 md:w-5 text-primary" />
+            <div className="neon-card p-6 sm:p-7 h-full overflow-hidden">
+              <div className="dot-matrix-corner absolute top-0 right-0 w-32 h-32 pointer-events-none opacity-55" />
+              <div className="relative z-10">
+                <h3 className="text-xl font-display font-semibold mb-3 text-foreground">
+                  Get In Touch
+                </h3>
+                <p className="text-foreground/72 text-sm md:text-base leading-relaxed mb-7">
+                  Feel free to reach out for any questions or opportunities. I&apos;m always open to
+                  discussing new projects, creative ideas, or ways to be part of your vision.
+                </p>
+
+                <div className="space-y-5">
+                  <div className="flex items-start gap-4">
+                    <div className="bg-neon-red/12 border border-neon-red/30 p-3 rounded-xl shrink-0">
+                      <Mail className="h-4 w-4 text-neon-red" />
+                    </div>
+                    <div className="min-w-0">
+                      <h4 className="font-mono text-xs uppercase tracking-wider text-foreground/60 mb-0.5">
+                        Email
+                      </h4>
+                      <a
+                        href="mailto:nikhildevatha.2000@gmail.com"
+                        className="text-foreground/90 text-sm hover:text-neon-rose transition-colors break-all"
+                      >
+                        nikhildevatha.2000@gmail.com
+                      </a>
+                    </div>
                   </div>
-                  <div>
-                    <h4 className="text-xs md:text-sm font-semibold text-foreground">Email</h4>
-                    <a
-                      href="mailto:nikhildevatha.2000@gmail.com"
-                      className="text-foreground/70 text-xs md:text-sm hover:text-primary transition-colors break-all"
-                    >
-                      nikhildevatha.2000@gmail.com
-                    </a>
+
+                  <div className="flex items-start gap-4">
+                    <div className="bg-neon-scarlet/12 border border-neon-scarlet/30 p-3 rounded-xl shrink-0">
+                      <Phone className="h-4 w-4 text-neon-scarlet" />
+                    </div>
+                    <div>
+                      <h4 className="font-mono text-xs uppercase tracking-wider text-foreground/60 mb-0.5">
+                        Phone
+                      </h4>
+                      <a
+                        href="tel:7013112211"
+                        className="text-foreground/90 text-sm hover:text-neon-scarlet transition-colors"
+                      >
+                        7013112211
+                      </a>
+                    </div>
                   </div>
-                </div>
-                
-                <div className="flex items-start gap-3 md:gap-4">
-                  <div className="bg-primary/10 p-2.5 md:p-3 rounded-full">
-                    <Phone className="h-4 w-4 md:h-5 md:w-5 text-primary" />
-                  </div>
-                  <div>
-                    <h4 className="text-xs md:text-sm font-semibold text-foreground">Phone</h4>
-                    <a
-                      href="tel:7013112211"
-                      className="text-foreground/70 text-xs md:text-sm hover:text-primary transition-colors"
-                    >
-                      7013112211
-                    </a>
-                  </div>
-                </div>
-                
-                <div className="flex items-start gap-3 md:gap-4">
-                  <div className="bg-primary/10 p-2.5 md:p-3 rounded-full">
-                    <MapPin className="h-4 w-4 md:h-5 md:w-5 text-primary" />
-                  </div>
-                  <div>
-                    <h4 className="text-xs md:text-sm font-semibold text-foreground">Location</h4>
-                    <p className="text-foreground/70 text-xs md:text-sm">Tirupathi</p>
+
+                  <div className="flex items-start gap-4">
+                    <div className="bg-neon-crimson/12 border border-neon-crimson/35 p-3 rounded-xl shrink-0">
+                      <MapPin className="h-4 w-4 text-neon-rose" />
+                    </div>
+                    <div>
+                      <h4 className="font-mono text-xs uppercase tracking-wider text-foreground/60 mb-0.5">
+                        Location
+                      </h4>
+                      <p className="text-foreground/90 text-sm">Tirupathi</p>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-          
+
           <div className="md:col-span-7">
-            <form 
+            <form
               onSubmit={handleSubmit}
-              className="bg-white dark:bg-secondary p-5 sm:p-6 rounded-xl shadow-md border border-border hover:shadow-lg transition-shadow duration-300"
+              className="neon-card p-6 sm:p-7 overflow-hidden"
             >
-              <div className="grid grid-cols-1 gap-5 md:gap-6">
+              <div className="grid grid-cols-1 gap-5">
                 <div>
-                  <label htmlFor="name" className="block text-xs md:text-sm font-medium mb-1.5 md:mb-2 text-foreground">
+                  <label
+                    htmlFor="name"
+                    className="block font-mono text-xs uppercase tracking-wider mb-2 text-foreground/75"
+                  >
                     Your Name
                   </label>
                   <input
@@ -113,13 +134,16 @@ const Contact = () => {
                     value={formData.name}
                     onChange={handleChange}
                     required
-                    className="w-full px-3 md:px-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all bg-background text-foreground text-sm"
+                    className="w-full px-4 py-2.5 border border-border/80 rounded-xl focus:outline-none focus:border-neon-red/65 focus:ring-2 focus:ring-neon-red/20 transition-all bg-background/70 text-foreground text-sm"
                     placeholder="John Doe"
                   />
                 </div>
-                
+
                 <div>
-                  <label htmlFor="email" className="block text-xs md:text-sm font-medium mb-1.5 md:mb-2 text-foreground">
+                  <label
+                    htmlFor="email"
+                    className="block font-mono text-xs uppercase tracking-wider mb-2 text-foreground/75"
+                  >
                     Your Email
                   </label>
                   <input
@@ -129,13 +153,16 @@ const Contact = () => {
                     value={formData.email}
                     onChange={handleChange}
                     required
-                    className="w-full px-3 md:px-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all bg-background text-foreground text-sm"
+                    className="w-full px-4 py-2.5 border border-border/80 rounded-xl focus:outline-none focus:border-neon-red/65 focus:ring-2 focus:ring-neon-red/20 transition-all bg-background/70 text-foreground text-sm"
                     placeholder="john@example.com"
                   />
                 </div>
-                
+
                 <div>
-                  <label htmlFor="message" className="block text-xs md:text-sm font-medium mb-1.5 md:mb-2 text-foreground">
+                  <label
+                    htmlFor="message"
+                    className="block font-mono text-xs uppercase tracking-wider mb-2 text-foreground/75"
+                  >
                     Your Message
                   </label>
                   <textarea
@@ -145,24 +172,24 @@ const Contact = () => {
                     onChange={handleChange}
                     required
                     rows={4}
-                    className="w-full px-3 md:px-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all resize-none bg-background text-foreground text-sm"
+                    className="w-full px-4 py-2.5 border border-border/80 rounded-xl focus:outline-none focus:border-neon-red/65 focus:ring-2 focus:ring-neon-red/20 transition-all resize-none bg-background/70 text-foreground text-sm"
                     placeholder="Hello, I'd like to talk about..."
-                  ></textarea>
+                  />
                 </div>
-                
+
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground px-4 sm:px-6 py-2 sm:py-2.5 rounded-lg hover:bg-primary/90 transition-colors disabled:opacity-70 text-sm"
+                  className="inline-flex items-center justify-center gap-2 bg-neon-gradient text-white font-semibold px-6 py-3 rounded-xl shadow-glow hover:shadow-glow-lg transition-all duration-300 hover:-translate-y-0.5 disabled:opacity-70 text-sm"
                 >
                   {isSubmitting ? (
                     <>
-                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                      <Loader2 className="h-4 w-4 animate-spin" />
                       Sending...
                     </>
                   ) : (
                     <>
-                      <Send className="h-3.5 w-3.5" />
+                      <Send className="h-4 w-4" />
                       Send Message
                     </>
                   )}

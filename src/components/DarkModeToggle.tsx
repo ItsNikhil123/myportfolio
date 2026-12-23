@@ -1,46 +1,36 @@
-
 import { useEffect, useState } from "react";
 import { Sun, Moon } from "lucide-react";
 
 const DarkModeToggle = () => {
-  const [isDark, setIsDark] = useState(false);
+  const [isDark, setIsDark] = useState(true);
 
   useEffect(() => {
-    // Check if the user has already set a preference
     const savedTheme = localStorage.getItem("theme");
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    
-    if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
-      setIsDark(true);
-      document.documentElement.classList.add("dark");
-    } else {
-      setIsDark(false);
-      document.documentElement.classList.remove("dark");
-    }
+    // Default to dark mode so the neon fading dot matrix aesthetic shines immediately
+    const shouldBeDark = savedTheme !== "light";
+
+    setIsDark(shouldBeDark);
+    document.documentElement.classList.toggle("dark", shouldBeDark);
   }, []);
 
   const toggleDarkMode = () => {
-    if (isDark) {
-      document.documentElement.classList.remove("dark");
-      localStorage.setItem("theme", "light");
-      setIsDark(false);
-    } else {
-      document.documentElement.classList.add("dark");
-      localStorage.setItem("theme", "dark");
-      setIsDark(true);
-    }
+    const nextDark = !isDark;
+    document.documentElement.classList.toggle("dark", nextDark);
+    localStorage.setItem("theme", nextDark ? "dark" : "light");
+    setIsDark(nextDark);
   };
 
   return (
     <button
       onClick={toggleDarkMode}
-      className="p-2 rounded-full transition-colors bg-background/10 hover:bg-background/20 backdrop-blur-sm"
+      className="relative p-2 rounded-full border border-border/80 bg-card/60 hover:border-neon-red/50 hover:shadow-glow-sm transition-all duration-300 backdrop-blur-md"
       aria-label="Toggle dark mode"
+      title={isDark ? "Switch to light mode" : "Switch to dark mode"}
     >
       {isDark ? (
-        <Sun className="h-5 w-5 text-primary transition-all" />
+        <Sun className="h-4 w-4 text-neon-red transition-transform duration-300 hover:rotate-45" />
       ) : (
-        <Moon className="h-5 w-5 text-foreground/80 transition-all" />
+        <Moon className="h-4 w-4 text-neon-crimson transition-transform duration-300 hover:-rotate-12" />
       )}
     </button>
   );
